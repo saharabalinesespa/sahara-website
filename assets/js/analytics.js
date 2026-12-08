@@ -18,7 +18,7 @@
   function setConsent(v) {
     try { localStorage.setItem(KEY, v); } catch (e) {}
     if (!local) { gtag('consent', 'update', { analytics_storage: state(v), ad_storage: state(v), ad_user_data: state(v), ad_personalization: state(v) }); window.dataLayer.push({ event: 'sah_consent_' + v }); }
-    var b = document.getElementById('sah-consent'); if (b) b.remove();
+    var b = document.getElementById('sah-consent'); if (b) b.remove(); document.body.style.paddingBottom = '';
   }
   function banner() {
     if (document.getElementById('sah-consent')) return;
@@ -26,6 +26,7 @@
     var d = document.createElement('div'); d.id = 'sah-consent'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Cookie choices');
     d.innerHTML = '<p>We use analytics cookies to see which steps of booking work and where people get stuck. They are off unless you accept. <a href="privacy-policy.html">Privacy Policy</a></p><div><button type="button" id="sah-no">Decline</button><button type="button" id="sah-yes">Accept</button></div>';
     document.body.appendChild(d);
+    document.body.style.paddingBottom = (d.offsetHeight + 96) + 'px';   // lets the page scroll clear of the banner so forms stay reachable
     document.getElementById('sah-yes').onclick = function () { setConsent('granted'); };
     document.getElementById('sah-no').onclick = function () { setConsent('denied'); };
   }

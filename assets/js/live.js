@@ -62,7 +62,7 @@
     }
     function refresh() {
       var x = sel(); err.textContent = '';
-      if (!x) return;
+      if (!x) { timeSel.innerHTML = '<option value="">Choose a treatment first</option>'; timeSel.dataset.h = ''; return; }
       if (x.missing) { info.textContent = 'This service is booked by request — please use WhatsApp or the contact page.'; timeSel.innerHTML = '<option value="">—</option>'; return; }
       fillStaff(x.s, x.guests); info.textContent = '';
       api('POST', '/api/public/quote', { options: [x.opt.id], guests: x.guests, date: dateEl.value || undefined }).then(function (q) {
@@ -73,7 +73,7 @@
           info.textContent = 'A deposit of ' + aed(Math.min(amt, q.total)) + ' is paid online to confirm your booking; the balance is paid after your treatment.';
         }
       }).catch(function () {});
-      if (!dateEl.value) return;
+      if (!dateEl.value) { timeSel.innerHTML = '<option value="">Choose a date first</option>'; timeSel.dataset.h = ''; return; }
       var my = ++last; var qs = 'date=' + dateEl.value + '&options=' + x.opt.id + '&guests=' + x.guests; var st = $('#wstaff').value; if (st) qs += '&staff=' + st;
             api('GET', '/api/public/availability?' + qs).then(function (r) {
         if (my !== last) return; var prev = timeSel.value;
