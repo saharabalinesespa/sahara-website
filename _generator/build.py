@@ -38,7 +38,7 @@ def _fix(fn,h):
     h=_re.sub(r'<a\s[^>]*>',_a,h)
     # 2) Arabic page: live address, social/icon tags, structured data
     if fn=="ar.html":
-        h=h.replace("https://saharabalinesespas.com",BASE)
+        h=h.replace("https://saharabalinesespa.com",BASE)
         h=_re.sub(r'<h4( style="[^"]*")>(.*?)</h4>',r'<p\1>\2</p>',h)
         if 'og:image' not in h:
             add=(f'<meta property="og:image" content="{BASE}/assets/img/spa-massage-1.webp"><meta name="twitter:card" content="summary_large_image">'
