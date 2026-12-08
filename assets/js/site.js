@@ -200,7 +200,17 @@ if(cf){
     if(!v('c-name')||!v('c-phone')){$('#c-err').textContent='Please add your name and phone.';return}
     $('#c-err').textContent='';
     var msg='Hi Sahara, enquiry from the website:\n\nName: '+v('c-name')+'\nPhone: '+v('c-phone')+'\nService: '+(v('c-svc')||'—')+'\nPreferred: '+(v('c-date')||'—')+' '+(v('c-time')||'')+'\nLocation / notes: '+(v('c-notes')||'—');
-    var url=wa(msg);window.open(url,'_blank');showResult($('#c-ok'),url);
+    var btn=cf.querySelector('button[type=submit]'),bt=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='Sending…'}
+    var fin=function(ok){if(btn){btn.disabled=false;btn.textContent=bt}
+      var url=wa(msg),o=$('#c-ok');
+      if(ok){o.innerHTML='Thank you, '+v('c-name').replace(/[<>&]/g,'')+'. We have your enquiry and will call you shortly. For a faster reply you can also <a href="'+url+'" target="_blank" rel="noopener">message us on WhatsApp</a>.';o.style.display='block';if(window.sahTrack)window.sahTrack('generate_lead',{form:'contact',channel:'form'});cf.reset()}
+      else{window.open(url,'_blank');showResult(o,url)}};
+    var base=(window.SAHARA_API||'').replace(/\/$/,'');
+    if(!base){fin(false);return}
+    fetch(base+'/api/public/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('c-name'),phone:v('c-phone'),service:v('c-svc'),pref_date:v('c-date'),pref_time:v('c-time'),notes:v('c-notes'),website:($('#c-hp')||{}).value||''})})
+      .then(function(r){return r.json().then(function(j){return {r:r,j:j}})})
+      .then(function(x){if(x.r.ok)fin(true);else if(x.r.status===400){if(btn){btn.disabled=false;btn.textContent=bt}$('#c-err').textContent=(x.j&&x.j.error)||'Please check your details.'}else fin(false)})
+      .catch(function(){fin(false)});
   });
 }
 })();

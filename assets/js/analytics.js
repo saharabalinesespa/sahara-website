@@ -23,6 +23,7 @@
     // Chat events to Google Analytics (no message text or personal data is sent)
     var ev = function (n, extra) { var o = { page: location.pathname, channel: 'tawk' }; for (var k in (extra || {})) o[k] = extra[k]; if (window.sahTrack) window.sahTrack(n, o); };
     var T = window.Tawk_API;
+    T.customStyle = { visibility: { desktop: { position: 'bl', xOffset: 20, yOffset: 20 }, mobile: { position: 'bl', xOffset: 10, yOffset: 78 } } };   // bottom-left, clear of the WhatsApp button
     T.onLoad = function () { ev('chat_widget_loaded'); };
     T.onChatMaximized = function () { ev('chat_open'); };
     T.onChatMinimized = function () { ev('chat_minimize'); };
