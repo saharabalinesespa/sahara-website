@@ -31,7 +31,7 @@
     T.onOfflineSubmit = function () { ev('chat_offline_message'); ev('generate_lead', { form: 'tawk_offline' }); };
     T.onChatEnded = function () { ev('chat_ended'); };
     var s1 = document.createElement('script'), s0 = document.getElementsByTagName('script')[0];
-    s1.async = true; s1.src = 'https://embed.tawk.to/65476da8f2439e1631ebe60d/1hefg8nc9'; s1.charset = 'UTF-8'; s1.setAttribute('crossorigin', '*');
+    s1.async = true; s1.src = 'https://embed.tawk.to/65476da8f2439e1631ebe60d/1hefg8nc9'; s1.charset = 'UTF-8';   // no crossorigin attribute: the loader endpoint sends no CORS header, so a CORS-mode request is blocked
     s0.parentNode.insertBefore(s1, s0);
   }
   function setConsent(v) {
