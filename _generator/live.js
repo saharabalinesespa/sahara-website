@@ -182,7 +182,6 @@
         box.innerHTML = '<div class="panel"><h2>' + (a.status === 'pending' ? 'Almost there' : 'You’re booked, ' + esc(a.client_name.split(' ')[0])) + '</h2><p>' + (a.status === 'pending' ? 'We are waiting for your deposit to confirm this booking. If you were charged, you will receive your confirmation by email within minutes.' : 'A confirmation has been emailed to you. Our therapist will arrive at the time below.') + '</p></div>' + apptHtml(a) +
           '<div class="btns"><a class="btn" href="booking-manage.html?t=' + encodeURIComponent(t) + '">Manage or cancel</a></div>';
         if (a.status === 'pending') { stage('payment_pending', { value: amt / 100, currency: 'AED' }); return; }
-        box.innerHTML += reviewPanel(false);
         once('sah-bk-' + a.ref, function () {
           T('booking_confirmed', { transaction_id: a.ref, value: a.total / 100, currency: 'AED', deposit_paid: !!a.deposit_paid });
           if (st === 'paid') T('purchase', { transaction_id: a.ref, value: (amt || a.deposit_paid) / 100, currency: 'AED', items: a.items.map(function (i) { return { item_id: i.name, item_name: i.name, price: i.price / 100, quantity: i.qty || 1 }; }) });
@@ -201,7 +200,7 @@
         if (!p.late && p.refund) msg += ' Your deposit of ' + aed(p.refund) + ' will be refunded.';
         html += '<div class="panel"><h3 class="st">Need to cancel?</h3><p>' + msg + '</p><button class="btn" id="cx">Cancel this booking</button><p class="err" id="cx-err"></p></div><p style="font-size:14px">To change the time, please <a href="contact.html">contact us</a> — we will move it for you.</p>';
       }
-      html += reviewPanel(a.status === 'completed', t);
+      if (a.status === 'completed') html += reviewPanel(true, t);   // review prompts only after a finished treatment, never next to Cancel
       box.innerHTML = html;
       var b = $('#cx'); if (b) b.addEventListener('click', function () {
         if (!confirm('Cancel this booking?')) return; b.disabled = true;
