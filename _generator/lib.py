@@ -71,9 +71,8 @@ def footer():
 {BADGE}'''
 
 GA4_ID="G-HD07N96RGX"; GTM_ID="GTM-W9GSDCS7"
-TRACK_HEAD=f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>
-<script src="assets/js/analytics.js"></script>
-<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM_ID}');</script>
+TRACK_HEAD=f"""<script src="assets/js/analytics.js"></script>
+<script>(function(){{var done=0;function go(){{if(done)return;done=1;var d=document,s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={GA4_ID}';d.head.appendChild(s);var w=window,l='dataLayer';w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id={GTM_ID}';d.head.appendChild(j);}}['scroll','pointerdown','keydown','touchstart'].forEach(function(e){{addEventListener(e,go,{{once:true,passive:true}})}});addEventListener('load',function(){{setTimeout(go,4000)}});}})();</script>
 """
 TRACK_BODY=f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
 

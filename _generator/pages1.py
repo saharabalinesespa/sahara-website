@@ -10,7 +10,7 @@ def home():
     ritual=[("Two hours · seven movements","An uninterrupted sequence, opened with a footbath of warm water and flower petals."),("Frangipani-infused coconut oil","Cold-pressed virgin coconut oil, steeped with frangipani and a trace of lemongrass."),("Warmed volcanic basalt","Stones gathered from the island's rivers, warmed to the temperature of resting skin."),("Balinese palm-pressure lineage","Long, unbroken strokes drawn from a technique passed down within healing families."),("One therapist, uninterrupted","A single certified Balinese therapist attends the full two hours. No handovers."),("Jasmine steam finish","Closed with warm towels infused with jasmine, and a moment of stillness.")]
     rit="".join(f'<div class="rv"><span class="num">0{i+1}</span><h3 style="font-size:20px">{esc(t)}</h3><p style="font-size:14.5px;margin-top:6px">{esc(d)}</p></div>' for i,(t,d) in enumerate(ritual))
     body=f'''
-<section class="hero"><div class="bg" style="background-image:url(assets/img/spa-massage-1.webp)" role="img" aria-label="Relaxing head massage surrounded by tropical plants"></div>
+<section class="hero"><div class="bg"><img src="assets/img/spa-massage-1-1000.webp" srcset="assets/img/spa-massage-1-640.webp 640w, assets/img/spa-massage-1-1000.webp 1000w, assets/img/spa-massage-1.webp 1600w" sizes="100vw" width="1600" height="900" fetchpriority="high" decoding="async" alt="Relaxing head massage surrounded by tropical plants"></div>
 <div class="wrap"><span class="eyebrow">Est. Bali · Practised in Dubai</span>
 <h1>Balinese spa, <em>brought to your door.</em></h1>
 <p class="lead">Certified Balinese therapists, luxury ritual products and in-room treatments at your home, hotel or villa across Dubai.</p>
