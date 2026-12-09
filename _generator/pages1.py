@@ -34,7 +34,7 @@ def home():
 
 <section class="sec alt"><div class="wrap split rev">
 <div class="rv"><span class="eyebrow">How It Works</span><h2 style="margin:18px 0 26px">Simple, <em>from first message.</em></h2>
-<ol class="steps"><li><h3>Choose your treatment</h3><p>Browse the menu and use our guided booking page, or just message us on WhatsApp.</p></li><li><h3>We confirm personally</h3><p>Book via Fresha or WhatsApp. Same-day appointments are accepted; for weekends and evenings we suggest 24–48 hours ahead.</p></li><li><h3>We arrive with everything</h3><p>Table, linens, towels, oils and equipment. You only need a clear space of about 2 m × 2 m.</p></li><li><h3>Relax</h3><p>Your treatment ends where you want to be — at home, free to keep relaxing.</p></li></ol>
+<ol class="steps"><li><h3>Choose your treatment</h3><p>Browse the menu and use our guided booking page, or just message us on WhatsApp.</p></li><li><h3>We confirm personally</h3><p>Book online in under a minute or message us on WhatsApp. Same-day appointments are accepted; for weekends and evenings we suggest 24–48 hours ahead.</p></li><li><h3>We arrive with everything</h3><p>Table, linens, towels, oils and equipment. You only need a clear space of about 2 m × 2 m.</p></li><li><h3>Relax</h3><p>Your treatment ends where you want to be — at home, free to keep relaxing.</p></li></ol>
 <div class="btns"><a class="btn" href="book.html">Start Booking</a></div></div>
 <div class="photo tall rv"><img src="assets/img/image8.webp" alt="Treatment room set up with Balinese textiles" loading="lazy"></div></div></section>
 
@@ -133,6 +133,6 @@ def book():
 <div class="est"><div><small id="est-note">Choose a treatment to see an estimate</small><span class="t" id="est-total">—</span></div><button class="btn wa" type="submit">Send on WhatsApp</button></div>
 <p class="err" id="bk-err" role="alert"></p><div id="bk-ok"></div>
 </form>
-<p style="font-size:14px;margin-top:22px">{"" if API_BASE else f'Prefer to book instantly? <a href="{FRESHA}" target="_blank" rel="noopener">Book on Fresha</a> · '}Cancellation: 3 hours’ notice — see <a href="terms-conditions.html">terms</a>.</p>
+<p style="font-size:14px;margin-top:22px">Cancellation: 3 hours’ notice — see <a href="terms-conditions.html">terms</a>.</p>
 </div></section>'''
     return page("book.html","Book a Home Spa Treatment in Dubai | Sahara Balinese Spa","Book Balinese massage, facials, body scrubs and nails at home in Dubai. Choose your treatment and time; we confirm on WhatsApp.",body,"book",[crumb_schema("book.html",("Book",None))])
