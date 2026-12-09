@@ -59,3 +59,23 @@ for _f in _g.glob(os.path.join(OUT,'*.html')):
 print(len(pages),"pages built")
 
 if not (LEGAL_NAME and LICENCE_NO and TRN): print("WARNING: LEGAL_NAME / LICENCE_NO / TRN are empty in data.py - fill before taking live payments")
+
+# ---- redirect stubs for old WordPress URLs still indexed by Google (GitHub Pages has no server redirects) ----
+OLD_REDIRECTS = {
+    'services': 'services.html',
+    'services/balinese-massage': 'balinese-massage.html',
+    'service-category/body-scrub': 'body-scrub.html',
+    'service-category/hair-services': 'services.html',
+    'contact-us': 'contact.html',
+    'about-us': 'about.html',
+    'learn-more': 'about.html',
+}
+for _old, _new in OLD_REDIRECTS.items():
+    _url = f"{BASE}/{_new}"
+    _d = os.path.join(OUT, _old); os.makedirs(_d, exist_ok=True)
+    open(os.path.join(_d, 'index.html'), 'w', encoding='utf-8').write(
+        f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved | Sahara Balinese Spa</title>'
+        f'<link rel="canonical" href="{_url}"><meta http-equiv="refresh" content="0; url={_url}">'
+        f'<script>location.replace("{_url}"+location.search)</script></head>'
+        f'<body><p>This page has moved to <a href="{_url}">{_url}</a>.</p></body></html>')
+print('redirect stubs:', len(OLD_REDIRECTS))
