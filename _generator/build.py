@@ -79,3 +79,41 @@ for _old, _new in OLD_REDIRECTS.items():
         f'<script>location.replace("{_url}"+location.search)</script></head>'
         f'<body><p>This page has moved to <a href="{_url}">{_url}</a>.</p></body></html>')
 print('redirect stubs:', len(OLD_REDIRECTS))
+
+# ---- AI / search discoverability: llms.txt + IndexNow key file ----
+INDEXNOW_KEY = 'b09d6a74fcf904ab7d4506151aedf171'
+open(os.path.join(OUT, INDEXNOW_KEY + '.txt'), 'w').write(INDEXNOW_KEY)
+_cat = {}
+for _i in ITEMS: _cat.setdefault(_i[4], []).append(_i)
+_lines = [
+    '# Sahara Balinese Spa & Salon',
+    '',
+    f'> Mobile Balinese spa in Dubai. Certified Balinese therapists come to your home, villa or hotel room for massages, facials, body scrubs and nail care. Open {HOURS}. Book online at {BASE}/book.html or on WhatsApp {PHONE_DISPLAY}.',
+    '',
+    '## Key facts',
+    f'- Service: at-home (mobile) spa across Dubai; therapist travel included in the price',
+    f'- Hours: {HOURS}',
+    f'- Phone / WhatsApp: {PHONE_DISPLAY}',
+    f'- Areas covered: {", ".join(AREAS)}',
+    f'- Google reviews: {GOOGLE_REVIEW.replace("/review", "")}',
+    '- Prices are in AED and include 5% VAT',
+    '',
+    '## Treatments and prices (AED)',
+]
+for _k, _its in _cat.items():
+    _lines.append(f'### {CATS[_k][0]}' if _k in CATS else f'### {_k.title()}')
+    for _i in _its:
+        _lines.append(f'- {_i[1]}: ' + ', '.join((f'{d} min AED {p}' if d else f'AED {p}') for d, p in _i[3]) + f' ({_i[2]})')
+_lines += ['', '## Pages',
+    f'- [Book a treatment]({BASE}/book.html): online booking, under a minute',
+    f'- [Price list]({BASE}/price-list.html)',
+    f'- [Massage therapy]({BASE}/massage.html)',
+    f'- [Packages]({BASE}/packages.html)',
+    f'- [Bridal]({BASE}/bridal.html)',
+    f'- [Meet our therapists]({BASE}/meet-our-therapists.html)',
+    f'- [Areas we serve]({BASE}/areas-we-serve.html)',
+    f'- [FAQs]({BASE}/faqs.html)',
+    f'- [Contact]({BASE}/contact.html)',
+]
+open(os.path.join(OUT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(_lines) + '\n')
+print('llms.txt + IndexNow key written')
