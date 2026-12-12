@@ -67,6 +67,7 @@
       fillStaff(x.s, x.guests); info.textContent = '';
       api('POST', '/api/public/quote', { options: [x.opt.id], guests: x.guests, date: dateEl.value || undefined }).then(function (q) {
         est.textContent = aed(q.total); estN.textContent = x.s.name + (x.opt.minutes ? ' · ' + x.opt.minutes + ' min' : '') + ' · ' + x.guests + ' guest' + (x.guests > 1 ? 's' : '') + ' · VAT included';
+        if (cat.min_order && q.total < cat.min_order * 100) err.textContent = 'The minimum booking value is AED ' + cat.min_order + '. Add a guest or choose a longer treatment, or message us on WhatsApp.';
         if (!fs.quoted) { fs.quoted = true; T('begin_checkout', ec(x)); }
         var dep = cat.policy.deposit_mode; if (cat.payments_enabled && dep !== 'none') {
           var amt = dep === 'percent' ? Math.round(q.total * cat.policy.deposit_value / 100) : cat.policy.deposit_value * 100;

@@ -55,7 +55,7 @@ def price_list():
     groups=""
     for c in CATS:
         groups+=f'<section class="pgroup" id="{c}"><h2>{esc(CATS[c][0])}</h2><p>{esc(CATS[c][1])}</p>{price_rows(c)}</section>'
-    body=pagehero("Price List",'Home spa prices <em>in Dubai</em>',"All prices include therapist travel within Dubai. Minimum booking value AED 200.",crumbs(("Price List",None)))+f'''
+    body=pagehero("Price List",'Home spa prices <em>in Dubai</em>',f"All prices include therapist travel within Dubai. Minimum booking value AED {MIN_ORDER}.",crumbs(("Price List",None)))+f'''
 <section class="sec" style="padding-top:40px"><div class="wrap"><div class="ptabs" role="navigation" aria-label="Price categories">{chips}</div>{groups}
 <div class="note"><b style="color:var(--cream)">Pricing note.</b> All prices are inclusive of therapist travel to your location within Dubai. A minimum order of AED {MIN_ORDER} applies per booking. Prices shown are indicative and may vary based on location and session requirements — please confirm final pricing at booking. Contact us for custom group or event packages.</div>
 <div class="btns"><a class="btn" href="book.html">Book a Treatment</a><a class="btn ghost" href="packages.html">Signature Packages</a><a class="btn ghost" href="gift-vouchers.html">Gift Vouchers</a></div></div></section>'''

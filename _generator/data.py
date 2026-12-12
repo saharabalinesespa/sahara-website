@@ -13,7 +13,7 @@ import os as _os
 API_BASE = _os.environ.get("SAHARA_API", "").rstrip("/")   # set at build time to switch on live booking (see backend README)
 BASE = _os.environ.get("SAHARA_BASE", "https://saharabalinesespa.com").rstrip("/")   # live address; at custom-domain launch build with SAHARA_BASE=https://saharabalinesespa.com
 HOURS = "10:00 AM – 12:00 AM, 7 days"
-MIN_ORDER = 200   # menu now has AED 200 items; old site rule was 250 - confirm with client
+MIN_ORDER = 250   # confirmed by client 12 Dec 2026 (keep in step with backend settings booking.min_order)
 
 # Official Sahara menu (client brief, Nov 2026). id, name, blurb, [(minutes, price)], cat, optional duration label
 ITEMS = [

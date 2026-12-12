@@ -97,6 +97,7 @@ _lines = [
     f'- Areas covered: {", ".join(AREAS)}',
     f'- Google reviews: {GOOGLE_REVIEW.replace("/review", "")}',
     '- Prices are in AED and include 5% VAT',
+    f'- Minimum booking value: AED {MIN_ORDER}',
     '',
     '## Treatments and prices (AED)',
 ]
